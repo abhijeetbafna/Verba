@@ -1,0 +1,418 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Fredoka", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --type-display-size: clamp(45px, 32px + 3.333vw, 80px);
+  --type-h1-size: clamp(35px, 28.69px + 1.619vw, 52px);
+  --type-h2-size: clamp(27px, 24.4px + 0.667vw, 34px);
+  --type-h3-size: 22px;
+  --type-body-size: 17px;
+  --type-small-size: 15px;
+  --type-label-size: 13px;
+  --type-mono-size: 13px;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+  --duration-instant: 80ms;
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+  --duration-slow: 520ms;
+  --ease-standard: cubic-bezier(0.3, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --background: #fff6df;
+  --foreground: #1b1530;
+  --card: #ffffff;
+  --card-foreground: #1b1530;
+  --muted: #ffeabd;
+  --muted-foreground: #5b4f66;
+  --primary: #d62839;
+  --primary-foreground: #ffffff;
+  --secondary: #b9e8d6;
+  --secondary-foreground: #0f3a2d;
+  --accent: #ffd23f;
+  --accent-foreground: #1b1530;
+  --border: #1b1530;
+  --input: #1b1530;
+  --ring: #2b59d9;
+  --destructive: #a8182a;
+  --destructive-foreground: #ffffff;
+  --success: #0e7a54;
+  --success-foreground: #ffffff;
+  --warning: #ffb020;
+  --warning-foreground: #241800;
+  --shadow-sm: 3px 3px 0 #1b1530;
+  --shadow-md: 5px 5px 0 #1b1530;
+  --shadow-lg: 8px 8px 0 #1b1530;
+}
+
+.dark {
+  --background: #1c1740;
+  --foreground: #fff3d6;
+  --card: #2a2360;
+  --card-foreground: #fff3d6;
+  --muted: #352d78;
+  --muted-foreground: #cdc3ee;
+  --primary: #ff6b7a;
+  --primary-foreground: #2a0610;
+  --secondary: #2d6b5c;
+  --secondary-foreground: #e2fff3;
+  --accent: #ffd23f;
+  --accent-foreground: #1b1530;
+  --border: #fff3d6;
+  --input: #fff3d6;
+  --ring: #7fb2ff;
+  --destructive: #ff8b94;
+  --destructive-foreground: #2e0508;
+  --success: #4fdca5;
+  --success-foreground: #042418;
+  --warning: #ffc54d;
+  --warning-foreground: #241800;
+  --shadow-sm: 3px 3px 0 #0d0a26;
+  --shadow-md: 5px 5px 0 #0d0a26;
+  --shadow-lg: 8px 8px 0 #0d0a26;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--type-body-size);
+    line-height: 1.6;
+    transition: background-color var(--duration-base) var(--ease-standard),
+      color var(--duration-base) var(--ease-standard);
+  }
+}
+
+/* Neo Memphis Typography Roles */
+.type-display {
+  font-family: var(--font-display);
+  font-size: var(--type-display-size);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.type-h1 {
+  font-family: var(--font-display);
+  font-size: var(--type-h1-size);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: var(--type-h2-size);
+  line-height: 1.15;
+  font-weight: 600;
+}
+.type-h3 {
+  font-family: var(--font-display);
+  font-size: var(--type-h3-size);
+  line-height: 1.25;
+  font-weight: 600;
+}
+.type-label {
+  font-family: var(--font-sans);
+  font-size: var(--type-label-size);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.type-mono {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
+  line-height: 1.5;
+}
+
+/* Neo Memphis Components (Section 7 of DESIGN.md) */
+.nm-container {
+  max-width: 1140px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 22px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  border: 2.5px solid var(--foreground);
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+.btn-sm {
+  height: 38px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--foreground);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--foreground);
+}
+.btn-secondary {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  box-shadow: var(--shadow-sm);
+}
+.btn-secondary:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--foreground);
+}
+.btn-secondary:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--foreground);
+}
+.btn-outline {
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--shadow-sm);
+}
+.btn-outline:hover:not(:disabled) {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+.btn-outline:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--foreground);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--foreground);
+  border-color: transparent;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--muted);
+  border-color: var(--foreground);
+}
+.btn:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 4px;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--foreground);
+  background: var(--card);
+  border: 2.5px solid var(--input);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+.input::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+.input:hover:not(:disabled):not(:focus) {
+  border-color: var(--primary);
+}
+.input:focus,
+.input:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 4px 4px 0 var(--ring);
+}
+
+.card {
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 2.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 24px;
+  transition: border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+.card-interactive:hover {
+  transform: translate(-2px, -2px) rotate(0deg) !important;
+  box-shadow: var(--shadow-lg);
+}
+
+.badge {
+  --tone: var(--primary);
+  --tone-foreground: var(--primary-foreground);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+.badge[data-tone="success"] {
+  --tone: var(--success);
+  --tone-foreground: var(--success-foreground);
+}
+.badge[data-tone="warning"] {
+  --tone: var(--warning);
+  --tone-foreground: var(--warning-foreground);
+}
+.badge[data-tone="accent"] {
+  --tone: var(--accent);
+  --tone-foreground: var(--accent-foreground);
+}
+.badge-solid {
+  background: var(--tone);
+  color: var(--tone-foreground);
+  border: 2px solid var(--border);
+}
+.badge-soft {
+  background: color-mix(in oklab, var(--tone) 24%, var(--card));
+  color: var(--foreground);
+  border: 2px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  background: var(--background);
+  border-bottom: 2.5px solid var(--foreground);
+}
+.nav-link {
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+.nav-link:hover {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tab {
+  height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+  background: var(--card);
+  color: var(--foreground);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  transition: color var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+.tab:hover:not([aria-selected="true"]) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.tab[aria-selected="true"] {
+  background: var(--foreground);
+  color: var(--background);
+  box-shadow: 4px 4px 0 var(--primary);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.table th {
+  text-align: left;
+  height: 44px;
+  padding: 0 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--foreground);
+  color: var(--background);
+}
+.table td {
+  padding: 14px 16px;
+  border-bottom: 2px solid var(--border);
+  color: var(--foreground);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+.table tbody tr:hover td {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.link {
+  color: var(--foreground);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+.link:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  text-decoration-color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

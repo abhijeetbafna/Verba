@@ -1,0 +1,72 @@
+// V2 / V3 Database Schema for Personal Library, Collections & Study Material
+// Compatible with PostgreSQL (production) or SQLite (local/self-hosted)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String            @id @default(cuid())
+  email           String            @unique
+  name            String?
+  preferredLocale String            @default("en-GB")
+  createdAt       DateTime          @default(now())
+  collections     Collection[]
+  transcripts     SavedTranscript[]
+}
+
+model Collection {
+  id          String            @id @default(cuid())
+  userId      String
+  name        String
+  description String?
+  createdAt   DateTime          @default(now())
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transcripts SavedTranscript[]
+}
+
+model SavedTranscript {
+  id           String             @id @default(cuid())
+  userId       String
+  collectionId String?
+  sourceUrl    String?
+  sourceType   String             // youtube | podcast | webpage | vimeo | instagram | manual
+  title        String
+  author       String?
+  originalLang String             @default("en")
+  segmentsJson Json               // Array of { id, start, end, text, speaker? }
+  createdAt    DateTime           @default(now())
+  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  collection   Collection?        @relation(fields: [collectionId], references: [id], onDelete: SetNull)
+  translations TranslationCache[]
+  notes        StudyNote[]
+}
+
+model TranslationCache {
+  id                     String          @id @default(cuid())
+  transcriptId           String
+  targetLang             String
+  provider               String          // libretranslate | argos | nllb | marian | semantic-fallback
+  tone                   String          @default("neutral")
+  translatedSegmentsJson Json
+  culturalNotesJson      Json?
+  createdAt              DateTime        @default(now())
+  transcript             SavedTranscript @relation(fields: [transcriptId], references: [id], onDelete: Cascade)
+
+  @@unique([transcriptId, targetLang, tone])
+}
+
+model StudyNote {
+  id              String          @id @default(cuid())
+  transcriptId    String
+  summaryMarkdown String
+  chaptersJson    Json?
+  keywordsJson    Json?
+  updatedAt       DateTime        @updatedAt
+  transcript      SavedTranscript @relation(fields: [transcriptId], references: [id], onDelete: Cascade)
+}
